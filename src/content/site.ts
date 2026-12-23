@@ -1,7 +1,7 @@
 import { Job } from './types';
 
 /** Set to the live address (no trailing slash) to add canonical links and a sitemap. */
-export const SITE_URL = '';
+export const SITE_URL = 'https://portfolio.utkarshkumar0280.workers.dev';
 
 export const SITE = {
   name: 'Utkarsh Kumar',

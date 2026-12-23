@@ -25,7 +25,15 @@ export class PageMeta extends TitleStrategy {
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
-    if (SITE_URL) this.setCanonical(SITE_URL + state.url.split(/[?#]/)[0]);
+    if (!SITE_URL) return;
+    if (['404', '**'].includes(route.routeConfig?.path ?? '')) this.clearCanonical();
+    else this.setCanonical(SITE_URL + state.url.split(/[?#]/)[0]);
+  }
+
+  /** A wrong address has no page of its own to point to. */
+  private clearCanonical() {
+    this.meta.removeTag('property="og:url"');
+    this.document.head.querySelector('link[rel=canonical]')?.remove();
   }
 
   private setCanonical(href: string) {

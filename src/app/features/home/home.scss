@@ -112,7 +112,8 @@ h1 {
 }
 @media (max-width: 700px) {
   h1 {
-    font-size: 18vw;
+    /* The longest word is 5.4em wide, so this keeps it inside the margins. */
+    font-size: 16vw;
   }
   .facts,
   .tiles {

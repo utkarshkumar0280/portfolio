@@ -1,4 +1,6 @@
 header {
+  overflow: clip;
+
   &.deep {
     background: var(--deep);
     color: var(--on-deep);

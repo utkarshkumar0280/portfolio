@@ -1,4 +1,10 @@
-import { ApplicationConfig, inject, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import {
+  ApplicationConfig,
+  inject,
+  provideBrowserGlobalErrorListeners,
+  provideEnvironmentInitializer,
+} from '@angular/core';
 import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
 import {
   TitleStrategy,
@@ -25,6 +31,8 @@ export const routerProviders = [
     }),
   ),
   { provide: TitleStrategy, useExisting: PageMeta },
+  // Keeps headings clear of the fixed bar when a link jumps to a section.
+  provideEnvironmentInitializer(() => inject(ViewportScroller).setOffset([0, 88])),
 ];
 
 export const appConfig: ApplicationConfig = {

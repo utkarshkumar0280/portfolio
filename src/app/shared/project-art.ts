@@ -9,7 +9,7 @@ import { shapePath } from './shapes';
   template: `
     @switch (project().slug) {
       @case ('caravan-trips') {
-        <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMax slice">
+        <svg viewBox="0 0 640 440" preserveAspectRatio="xMinYMax slice">
           <path class="field" [attr.d]="sun" />
           <path
             class="far"

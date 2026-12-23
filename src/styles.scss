@@ -247,7 +247,18 @@ html[data-motion='reduce'] {
   }
 }
 
+// Material only spaces and centres its own mat-icon, so do the same for ours.
+[matButtonIcon] {
+  margin-inline-end: 0.5rem;
+}
+.mat-mdc-icon-button > app-icon {
+  display: flex;
+}
+
 @media print {
+  html {
+    color-scheme: light !important;
+  }
   app-header,
   app-footer,
   .no-print {
