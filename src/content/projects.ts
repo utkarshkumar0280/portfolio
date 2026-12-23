@@ -314,10 +314,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     next: [],
-    needs: [
-      'your part and your team’s part in the hackathon',
-      'whether your employer is fine with the public repo being linked here',
-    ],
+    needs: ['your part and your team’s part in the hackathon'],
   },
 ];
 

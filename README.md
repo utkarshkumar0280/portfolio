@@ -26,7 +26,7 @@ A new project is one new entry. The build writes its page.
 
 ## Before going live
 
-1. In `src/content/site.ts`, set `SHOW_DRAFT_NOTES` to `false`. That hides the dashed notes about missing content.
+1. Check that `SHOW_DRAFT_NOTES` in `src/content/site.ts` is `false`. Set it to `true` to see what content is still missing.
 2. Set `SITE_URL` in the same file to the live address. That adds canonical links, a sitemap and `robots.txt`.
 3. Run `npm test` and `npm run build`.
 
