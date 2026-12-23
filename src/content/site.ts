@@ -30,8 +30,6 @@ export const JOBS: Job[] = [
       'Work on the pipelines that carry content out to distribution partners.',
       'Build the Angular apps that teams use on top of those services.',
     ],
-    needs:
-      'The results and system names on your resume are left out here until you confirm your employer is fine with them on a public site.',
   },
   {
     company: 'Clarivate',
