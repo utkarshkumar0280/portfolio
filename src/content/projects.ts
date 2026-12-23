@@ -134,11 +134,6 @@ export const PROJECTS: Project[] = [
       'Add an AI planner designed around a local model: search over the trip’s own notes for words, code for every number.',
       'Keep the AI to drafts. A person presses Confirm before anything is saved.',
     ],
-    needs: [
-      'two or three screenshots you are happy to show',
-      'a line on what you would do differently',
-      'which parts friends built',
-    ],
   },
   {
     slug: 'loopready',
@@ -240,7 +235,6 @@ export const PROJECTS: Project[] = [
       'Build the resume and job description comparison first, since it is useful alone.',
       'Add research with citations, then scored mock rounds.',
     ],
-    needs: ['your own words on why you started it', 'a screenshot once the first agent works'],
   },
   {
     slug: 'confluai',
@@ -314,7 +308,6 @@ export const PROJECTS: Project[] = [
       },
     ],
     next: [],
-    needs: ['your part and your team’s part in the hackathon'],
   },
 ];
 

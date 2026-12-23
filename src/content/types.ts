@@ -33,8 +33,6 @@ export interface Project {
   decisions: Decision[];
   hard?: { title: string; body: string[]; code?: string; demo?: 'split' };
   next: string[];
-  /** What Utkarsh still has to supply. Only shown while draft notes are on. */
-  needs: string[];
 }
 
 export interface Job {
@@ -44,5 +42,4 @@ export interface Job {
   place: string;
   summary: string;
   points: string[];
-  needs?: string;
 }

@@ -3,7 +3,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const out = 'dist/portfolio/browser';
 
-// Cloudflare Pages serves /404.html, with a 404 status, for unknown addresses.
+// Cloudflare serves /404.html, with a 404 status, for unknown addresses.
 writeFileSync(`${out}/404.html`, readFileSync(`${out}/404/index.html`));
 rmSync(`${out}/404`, { recursive: true });
 rmSync(`${out}/index.csr.html`, { force: true });

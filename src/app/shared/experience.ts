@@ -1,11 +1,9 @@
 import { Component } from '@angular/core';
 import { EDUCATION, JOBS } from '../../content/site';
-import { DraftNote } from './draft-note';
 
 /** Jobs and education, used on the home page and the resume. */
 @Component({
   selector: 'app-experience',
-  imports: [DraftNote],
   template: `
     @for (job of jobs; track job.company) {
       <article>
@@ -21,9 +19,6 @@ import { DraftNote } from './draft-note';
               <li>{{ point }}</li>
             }
           </ul>
-          @if (job.needs) {
-            <app-draft-note>{{ job.needs }}</app-draft-note>
-          }
         </div>
       </article>
     }

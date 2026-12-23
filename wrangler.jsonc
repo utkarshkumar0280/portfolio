@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Has to match the project name in the Cloudflare dashboard.
+  "name": "portfolio",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./dist/portfolio/browser",
+    // Pages live at /work, not /work/, the same as the links on the site.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

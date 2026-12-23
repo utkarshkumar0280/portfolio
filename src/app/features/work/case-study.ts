@@ -4,14 +4,13 @@ import { RouterLink } from '@angular/router';
 import { PROJECTS } from '../../../content/projects';
 import { Project } from '../../../content/types';
 import { Diagram } from '../../shared/diagram';
-import { DraftNote } from '../../shared/draft-note';
 import { Icon } from '../../shared/icon';
 import { ProjectArt } from '../../shared/project-art';
 import { SplitDemo } from './split-demo';
 
 @Component({
   selector: 'app-case-study',
-  imports: [Diagram, DraftNote, Icon, MatButton, ProjectArt, RouterLink, SplitDemo],
+  imports: [Diagram, Icon, MatButton, ProjectArt, RouterLink, SplitDemo],
   templateUrl: './case-study.html',
   styleUrl: './case-study.scss',
 })

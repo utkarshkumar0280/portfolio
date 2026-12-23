@@ -4,13 +4,12 @@ import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { PROJECTS } from '../../../content/projects';
 import { SITE, SKILLS } from '../../../content/site';
-import { DraftNote } from '../../shared/draft-note';
 import { Experience } from '../../shared/experience';
 import { Icon } from '../../shared/icon';
 
 @Component({
   selector: 'app-resume',
-  imports: [DraftNote, Experience, Icon, MatButton, RouterLink],
+  imports: [Experience, Icon, MatButton, RouterLink],
   template: `
     <article class="wrap band">
       <header>
@@ -26,10 +25,6 @@ import { Icon } from '../../shared/icon';
             <app-icon matButtonIcon name="print" />Print or save as PDF
           </button>
         }
-        <app-draft-note class="no-print">
-          Your own resume PDF can replace the print button. The one from November has your phone
-          number on it, so it is not linked here.
-        </app-draft-note>
       </header>
 
       <section>

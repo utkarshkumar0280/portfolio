@@ -110,10 +110,6 @@
       </section>
     }
 
-    @if (p.needs.length) {
-      <app-draft-note>Still needed from you: {{ p.needs.join('; ') }}.</app-draft-note>
-    }
-
     <p class="more">
       Next project: <a [routerLink]="['/work', following().slug]">{{ following().name }}</a>
     </p>

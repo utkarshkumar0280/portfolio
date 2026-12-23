@@ -16,37 +16,26 @@ npm run preview  # the whole site as one file, dist/preview/index.html
 
 ## Change the content
 
-| What | File |
-| --- | --- |
-| Name, pitch, links, jobs, skills, principles | `src/content/site.ts` |
-| Projects and their case studies | `src/content/projects.ts` |
-| Colours and type | `src/styles.scss` |
+| What                                         | File                      |
+| -------------------------------------------- | ------------------------- |
+| Name, pitch, links, jobs, skills, principles | `src/content/site.ts`     |
+| Projects and their case studies              | `src/content/projects.ts` |
+| Colours and type                             | `src/styles.scss`         |
 
 A new project is one new entry. The build writes its page.
 
-## Before going live
+## Put it on Cloudflare
 
-1. Check that `SHOW_DRAFT_NOTES` in `src/content/site.ts` is `false`. Set it to `true` to see what content is still missing.
-2. Set `SITE_URL` in the same file to the live address. That adds canonical links, a sitemap and `robots.txt`.
-3. Run `npm test` and `npm run build`.
+Deploying makes the site public. It needs a free Cloudflare account. `wrangler.jsonc` tells Cloudflare to serve the built files as they are, with no server code.
 
-## Put it on Cloudflare Pages
+1. Run `npm test` and `npm run build`, then push.
+2. In the Cloudflare dashboard, open **Workers & Pages**, choose **Create application** and pick this repo from GitHub. A private repo works, only the built site is public.
+3. Keep the project name `portfolio`. It has to match `name` in `wrangler.jsonc`, so change both or neither.
+4. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`. The Node version comes from `.nvmrc`.
+5. Press **Deploy**. Every later push to `main` updates the site.
+6. Set `SITE_URL` in `src/content/site.ts` to the live address and push. That adds canonical links, a sitemap and `robots.txt`.
 
-Going live makes the site public. Both ways need a free Cloudflare account.
-
-**From GitHub, so every push updates the site**
-
-1. The code is in a private GitHub repo already. A private repo works, only the built site is public.
-2. In the Cloudflare dashboard, open **Workers & Pages**, create a Pages application and connect the repo.
-3. Set the build command to `npm run build` and the output directory to `dist/portfolio/browser`. The Node version comes from `.nvmrc`.
-4. Save and deploy.
-
-**By upload, with no repo**
-
-1. Run `npm run build`.
-2. In **Workers & Pages**, choose **Create application**, **Get started**, **Drag and drop your files**, and drop the `dist/portfolio/browser` folder.
-
-An upload project cannot be switched to GitHub later, you would make a new one. So start with GitHub if you plan to keep editing.
+To check the settings without publishing, run `npm run build` and `npx wrangler deploy --dry-run`. To try the site the way Cloudflare serves it, run `npx wrangler dev`.
 
 Links to inner pages and refreshes work without redirect rules, because every page is a real file. Unknown addresses get `404.html`. `public/_headers` sets caching and a few security headers.
 

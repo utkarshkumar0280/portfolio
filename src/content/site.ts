@@ -1,8 +1,5 @@
 import { Job } from './types';
 
-/** True shows dashed notes about missing content. Keep it false on the live site. */
-export const SHOW_DRAFT_NOTES = false;
-
 /** Set to the live address (no trailing slash) to add canonical links and a sitemap. */
 export const SITE_URL = '';
 
