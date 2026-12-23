@@ -86,6 +86,13 @@ import { ProjectArt } from './project-art';
     .facts {
       font-size: 0.9375rem;
     }
+    /* One column: show the whole picture instead of cutting off its top. */
+    @media (max-width: 700px) {
+      app-project-art {
+        height: auto;
+        aspect-ratio: 640 / 440;
+      }
+    }
     @media (min-width: 860px) {
       :host.wide {
         display: grid;
