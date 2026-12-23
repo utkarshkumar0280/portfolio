@@ -1,0 +1,121 @@
+@let p = project();
+<header [class]="p.tone">
+  <div class="wrap head">
+    <div class="title">
+      <h1>{{ p.name }}</h1>
+      <p class="lede">{{ p.tagline }}</p>
+      <a matButton="filled" [href]="p.repo"><app-icon matButtonIcon name="out" />Code on GitHub</a>
+    </div>
+    <app-project-art [project]="p" [style.view-transition-name]="'art-' + p.slug" />
+  </div>
+</header>
+
+<div class="wrap body">
+  <nav aria-label="On this page">
+    <ul>
+      @for (section of sections(); track section.id) {
+        <li>
+          <a [routerLink]="[]" [fragment]="section.id">{{ section.label }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <article>
+    <dl>
+      <div>
+        <dt>Status</dt>
+        <dd>{{ p.status }}</dd>
+      </div>
+      <div>
+        <dt>When</dt>
+        <dd>{{ p.period }}</dd>
+      </div>
+      <div>
+        <dt>Role</dt>
+        <dd>{{ p.role }}</dd>
+      </div>
+      <div>
+        <dt>Built with</dt>
+        <dd>{{ p.stack.join(', ') }}</dd>
+      </div>
+    </dl>
+
+    <section id="problem">
+      <h2>The problem</h2>
+      <p>{{ p.problem }}</p>
+      <p>{{ p.built }}</p>
+    </section>
+
+    <section id="architecture">
+      <h2>How it fits together</h2>
+      <p>Press a box to see what it does.</p>
+      <app-diagram [columns]="p.diagram" [summary]="p.diagramSummary" />
+    </section>
+
+    <section id="decisions">
+      <h2>Decisions</h2>
+      @for (decision of p.decisions; track decision.title) {
+        <div class="decision">
+          <h3>{{ decision.title }}</h3>
+          <ul>
+            @for (option of decision.options; track option.name) {
+              <li [class.picked]="option.picked">
+                <p class="name">
+                  {{ option.name }}
+                  @if (option.picked) {
+                    <span class="badge"><app-icon name="check" />Chosen</span>
+                  }
+                </p>
+                <p>{{ option.why }}</p>
+              </li>
+            }
+          </ul>
+          @if (decision.source; as source) {
+            <a [href]="source.href">Source: {{ source.label }}</a>
+          }
+        </div>
+      }
+    </section>
+
+    @if (p.hard; as hard) {
+      <section id="hard-part">
+        <h2>{{ hard.title }}</h2>
+        @for (text of hard.body; track text) {
+          <p>{{ text }}</p>
+        }
+        @if (hard.demo === 'split') {
+          @defer (on viewport; hydrate on viewport) {
+            <app-split-demo />
+          } @placeholder {
+            <div class="demo-space"></div>
+          }
+        }
+      </section>
+    }
+
+    <section id="today">
+      <h2>Where it stands</h2>
+      <p>{{ p.today }}</p>
+    </section>
+
+    @if (p.next.length) {
+      <section id="next">
+        <h2>What comes next</h2>
+        <ul class="bullets">
+          @for (step of p.next; track step) {
+            <li>{{ step }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (p.needs.length) {
+      <app-draft-note>Still needed from you: {{ p.needs.join('; ') }}.</app-draft-note>
+    }
+
+    <p class="more">
+      Next project: <a [routerLink]="['/work', following().slug]">{{ following().name }}</a>
+    </p>
+  </article>
+</div>

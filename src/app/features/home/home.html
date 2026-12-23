@@ -1,0 +1,67 @@
+<section class="hero">
+  <div class="wrap">
+    <h1>{{ site.name }}</h1>
+    <div class="cols">
+      <div class="intro">
+        <p class="role">{{ site.role }}</p>
+        <p class="pitch">{{ site.pitch }}</p>
+        <p class="actions">
+          <a matButton="filled" routerLink="/" fragment="work">See the work</a>
+          <a matButton="outlined" routerLink="/resume">Read the resume</a>
+        </p>
+        <p class="links">
+          <a [href]="site.github" rel="me">GitHub</a>
+          <a [href]="site.linkedin" rel="me">LinkedIn</a>
+          <a [href]="'mailto:' + site.email">Email</a>
+        </p>
+      </div>
+      <app-event-stream />
+    </div>
+  </div>
+</section>
+
+<section class="wrap facts" aria-label="At a glance">
+  <div>
+    <h2>4+ years</h2>
+    <p>building backend services and the apps on top of them.</p>
+  </div>
+  <div>
+    <h2>{{ now.company }}</h2>
+    <p>{{ now.title }} since May 2025. Before that, {{ before.company }}.</p>
+  </div>
+  <div>
+    <h2>Main stack</h2>
+    <ul class="tags">
+      @for (tool of stack; track tool) {
+        <li>{{ tool }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="wrap band work" id="work">
+  <h2>Selected work</h2>
+  <div class="tiles">
+    @for (project of projects; track project.slug) {
+      <app-project-tile [project]="project" [wide]="$first" [class.first]="$first" />
+    }
+  </div>
+</section>
+
+<section class="wrap how">
+  <h2>How I build</h2>
+  <div class="principles">
+    @for (item of principles; track item.title) {
+      <div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+        <a [routerLink]="item.link.route" [fragment]="item.link.fragment">{{ item.link.label }}</a>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="wrap band" id="experience">
+  <h2>Experience</h2>
+  <app-experience />
+</section>

@@ -1,0 +1,18 @@
+// Self-hosted variable fonts (SIL Open Font License), Latin subset only.
+// The rupee sign is in neither font and falls back to the system font.
+@mixin face($family, $file, $range, $weight, $stretch: null) {
+  @font-face {
+    font-family: $family;
+    font-display: swap;
+    font-weight: $weight;
+    font-stretch: $stretch;
+    src: url($file) format('woff2');
+    unicode-range: $range;
+  }
+}
+$latin:
+  U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+  U+2122, U+2191, U+2193, U+2212, U+2215;
+
+@include face('Anybody Variable', '../fonts/anybody.woff2', $latin, 100 900, 50% 150%);
+@include face('Instrument Sans Variable', '../fonts/instrument-sans.woff2', $latin, 400 700);

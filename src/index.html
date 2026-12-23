@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Utkarsh Kumar</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffba26" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // Applies the saved look before the first paint, so it never flashes.
+      try {
+        const look = JSON.parse(localStorage.getItem('look') || '{}');
+        for (const key of ['theme', 'palette', 'motion'])
+          if (/^[a-z]+$/.test(look[key] || '')) document.documentElement.dataset[key] = look[key];
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

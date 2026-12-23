@@ -1,0 +1,261 @@
+@use '@angular/material' as mat;
+@use './styles/marigold_theme-colors' as p-marigold;
+@use './styles/rose_theme-colors' as p-rose;
+@use './styles/aqua_theme-colors' as p-aqua;
+@use './styles/leaf_theme-colors' as p-leaf;
+@use './styles/fonts';
+
+// One Material 3 theme, four seed colours. Every component reads the
+// --mat-sys-* tokens, so changing data-palette on <html> recolours the site.
+html {
+  color-scheme: light dark;
+  @include mat.theme(
+    (
+      color: (
+        primary: p-marigold.$primary-palette,
+        tertiary: p-marigold.$tertiary-palette,
+      ),
+      typography: (
+        plain-family: "'Instrument Sans Variable', system-ui, sans-serif",
+        brand-family: "'Anybody Variable', 'Arial Black', sans-serif",
+      ),
+      density: 0,
+    )
+  );
+
+  // Site roles on top of the Material tokens. "field" is the loud colour,
+  // "deep" its counterweight, "pop" the small accent.
+  --field: var(--mat-sys-primary-fixed-dim);
+  --on-field: var(--mat-sys-on-primary-fixed);
+  --deep: #1543d6;
+  --on-deep: #ffffff;
+  --pop: #ff9dbd;
+  --on-pop: #2b0a16;
+  --display: 'Anybody Variable', 'Arial Black', sans-serif;
+  --text: 'Instrument Sans Variable', system-ui, sans-serif;
+  --bg: light-dark(#ffffff, #141316);
+  --gutter: max(1rem, 5vw);
+
+  --mat-button-filled-container-color: var(--field);
+  --mat-button-filled-label-text-color: var(--on-field);
+  --mat-button-filled-state-layer-color: var(--on-field);
+  --mat-button-outlined-label-text-color: var(--mat-sys-on-surface);
+  --mat-button-outlined-outline-color: var(--mat-sys-outline);
+}
+
+html[data-palette='rose'] {
+  @include mat.theme(
+    (
+      color: (
+        primary: p-rose.$primary-palette,
+        tertiary: p-rose.$tertiary-palette,
+      ),
+    )
+  );
+  --deep: #00574d;
+  --pop: #ffd36b;
+  --on-pop: #2a1e00;
+}
+html[data-palette='aqua'] {
+  @include mat.theme(
+    (
+      color: (
+        primary: p-aqua.$primary-palette,
+        tertiary: p-aqua.$tertiary-palette,
+      ),
+    )
+  );
+  --deep: #8c0f4a;
+  --pop: #ffd166;
+  --on-pop: #2a1e00;
+}
+html[data-palette='leaf'] {
+  @include mat.theme(
+    (
+      color: (
+        primary: p-leaf.$primary-palette,
+        tertiary: p-leaf.$tertiary-palette,
+      ),
+    )
+  );
+  --deep: #4a24c7;
+  --pop: #ffb59a;
+  --on-pop: #2f1002;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--mat-sys-on-surface);
+  font: 400 1.0625rem/1.6 var(--text);
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 780;
+  font-stretch: 112%;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.1rem, 5.4vw, 3.5rem);
+}
+h2 {
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+}
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+p {
+  max-width: 66ch;
+  text-wrap: pretty;
+}
+a {
+  color: light-dark(var(--deep), var(--mat-sys-primary));
+  text-underline-offset: 0.2em;
+}
+code,
+pre {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+ul,
+ol {
+  list-style: none;
+}
+:focus-visible {
+  outline: 3px solid light-dark(var(--deep), var(--mat-sys-primary));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.wrap {
+  width: min(75rem, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.band {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+.lede {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.5;
+}
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+}
+.bullets {
+  display: grid;
+  gap: 0.6rem;
+}
+.bullets li {
+  position: relative;
+  padding-left: 1.4rem;
+  max-width: 68ch;
+}
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--field);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tags li {
+  padding: 0.3rem 0.8rem;
+  border-radius: 99px;
+  background: var(--mat-sys-surface-container-high);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Visitors can turn motion off in their system or in the Appearance panel.
+@mixin still {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    @include still;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    @include still;
+  }
+}
+html[data-motion='reduce'] {
+  *,
+  *::before,
+  *::after {
+    @include still;
+  }
+}
+
+@media print {
+  app-header,
+  app-footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10.5pt;
+  }
+}
